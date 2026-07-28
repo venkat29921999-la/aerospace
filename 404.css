@@ -5,6 +5,12 @@
    fonts, reset and .btn / .logo / .starfield base classes.
 ============================================================ */
 
+/* ---------- lock to viewport, no scroll ---------- */
+html, body.error-body{
+  height:100vh;
+  overflow:hidden;
+}
+
 .error-body{
   min-height:100vh;position:relative;overflow-x:hidden;
   display:flex;flex-direction:column;
@@ -13,16 +19,17 @@
 
 /* ---------- header ---------- */
 .error-header{
-  position:relative;z-index:5;padding:26px 32px;
+  position:relative;z-index:5;padding:20px 32px;
   max-width:1400px;margin:0 auto;width:100%;box-sizing:border-box;
+  flex-shrink:0;
 }
 .error-header .logo{min-width:0;}
 
 /* ---------- main ---------- */
 .error-main{
-  position:relative;z-index:2;flex:1;
+  position:relative;z-index:2;flex:1;min-height:0;
   display:flex;align-items:center;justify-content:center;
-  padding:20px 24px 60px;
+  padding:10px 24px 20px;
 }
 
 .error-card{
@@ -32,7 +39,7 @@
 
 /* ---------- floating visual ---------- */
 .error-visual{
-  position:relative;width:220px;height:220px;margin-bottom:12px;
+  position:relative;width:180px;height:180px;margin-bottom:8px;
   display:flex;align-items:center;justify-content:center;
   animation:errorFloat 5s ease-in-out infinite;
 }
@@ -46,9 +53,9 @@
   border-radius:50%;background:var(--ignition);box-shadow:0 0 14px var(--ignition);
   transform:translateX(-50%);
 }
-.error-visual-ring.ring-outer{inset:-26px;border-color:rgba(255,90,31,.16);animation-duration:34s;animation-direction:reverse;}
+.error-visual-ring.ring-outer{inset:-20px;border-color:rgba(255,90,31,.16);animation-duration:34s;animation-direction:reverse;}
 .error-visual-frame{
-  position:relative;width:170px;height:170px;border-radius:50%;overflow:hidden;
+  position:relative;width:136px;height:136px;border-radius:50%;overflow:hidden;
   border:2px solid var(--border);box-shadow:0 0 70px -10px var(--ignition-soft), 0 30px 60px -20px rgba(0,0,0,.7);
   z-index:1;
 }
@@ -69,9 +76,9 @@
 .error-code{
   position:relative;
   font-family:var(--font-display);font-weight:900;
-  font-size:clamp(5.5rem,18vw,9.5rem);line-height:1;
+  font-size:clamp(3.5rem,10vw,6.5rem);line-height:1;
   letter-spacing:4px;color:var(--titanium);
-  margin:14px 0 6px;
+  margin:8px 0 4px;
   opacity:0;animation:errorRise .8s var(--ease) forwards; animation-delay:.15s;
 }
 .error-code span{color:var(--ignition);}
@@ -104,11 +111,11 @@
 }
 
 .error-title{
-  font-size:clamp(1.5rem,3.4vw,2rem);margin-bottom:14px;
+  font-size:clamp(1.2rem,2.6vw,1.6rem);margin-bottom:8px;
   opacity:0;animation:errorRise .8s var(--ease) forwards; animation-delay:.25s;
 }
 .error-desc{
-  color:var(--titanium-dim);font-size:1.02rem;max-width:520px;margin:0 auto 34px;
+  color:var(--titanium-dim);font-size:.92rem;max-width:520px;margin:0 auto 20px;
   opacity:0;animation:errorRise .8s var(--ease) forwards; animation-delay:.35s;
 }
 
@@ -119,7 +126,7 @@
 
 /* ---------- action buttons ---------- */
 .error-actions{
-  display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-bottom:40px;
+  display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-bottom:20px;
   opacity:0;animation:errorRise .8s var(--ease) forwards; animation-delay:.45s;
 }
 .error-actions .btn i{transition:transform .3s var(--ease);}
@@ -128,7 +135,7 @@
 
 /* ---------- quick links ---------- */
 .error-links{
-  display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:36px;
+  display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:18px;
   opacity:0;animation:errorRise .8s var(--ease) forwards; animation-delay:.55s;
 }
 .error-links a{
@@ -169,29 +176,41 @@
 /* =========================================================
    RESPONSIVE
 ========================================================= */
+@media (max-height:760px){
+  .error-visual{width:130px;height:130px;margin-bottom:4px;}
+  .error-visual-frame{width:96px;height:96px;}
+  .error-visual-ring.ring-outer{inset:-16px;}
+  .error-code{font-size:clamp(2.8rem,8vw,4.5rem);margin:4px 0;}
+  .error-title{font-size:clamp(1.1rem,2.2vw,1.35rem);margin-bottom:6px;}
+  .error-desc{font-size:.86rem;margin-bottom:14px;}
+  .error-actions{margin-bottom:14px;gap:12px;}
+  .error-links{margin-bottom:12px;}
+  .error-readout{padding:8px 16px;font-size:.76rem;}
+}
+
 @media (max-width:768px){
-  .error-visual{width:170px;height:170px;}
-  .error-visual-frame{width:130px;height:130px;}
-  .error-visual-ring.ring-outer{inset:-20px;}
+  .error-visual{width:150px;height:150px;}
+  .error-visual-frame{width:112px;height:112px;}
+  .error-visual-ring.ring-outer{inset:-18px;}
   .error-code{letter-spacing:2px;}
 }
 
 @media (max-width:560px){
-  .error-header{padding:18px 18px;}
-  .error-main{padding:10px 14px 50px;}
-  .error-visual{width:140px;height:140px;margin-bottom:6px;}
-  .error-visual-frame{width:108px;height:108px;}
-  .error-visual-ring.ring-outer{inset:-16px;}
+  .error-header{padding:16px 18px;}
+  .error-main{padding:8px 14px 16px;}
+  .error-visual{width:120px;height:120px;margin-bottom:4px;}
+  .error-visual-frame{width:90px;height:90px;}
+  .error-visual-ring.ring-outer{inset:-14px;}
   .error-title{padding:0 6px;}
-  .error-desc{padding:0 6px;font-size:.94rem;}
-  .error-actions{flex-direction:column;width:100%;gap:14px;}
+  .error-desc{padding:0 6px;font-size:.84rem;}
+  .error-actions{flex-direction:column;width:100%;gap:12px;}
   .error-actions .btn{width:100%;justify-content:center;}
   .error-links{gap:8px;}
   .error-links a{padding:8px 14px;font-size:.8rem;}
-  .error-readout{font-size:.74rem;padding:10px 16px;text-align:left;}
+  .error-readout{font-size:.72rem;padding:8px 14px;text-align:left;}
 }
 
 @media (max-width:360px){
-  .error-code{font-size:4.4rem;}
+  .error-code{font-size:3.8rem;}
   .error-links a{flex:1 1 calc(50% - 8px);text-align:center;}
 }
