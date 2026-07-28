@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Dashboard — STACKLY AEROSPACE</title>
+<meta name="description" content="STACKLY Aerospace mission console — user dashboard.">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="dash-body" data-required-role="user" data-dashboard="user">
+
+<div class="dash-shell">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <a href="index.html#home" class="logo">
+  <img src="Assest/stackly-logo-orange.webp" alt="Stackly logo"></a>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a class="side-link active" data-target="overview"><i class="fa-solid fa-grid-2"></i> Overview</a>
+      <a class="side-link" data-target="messages"><i class="fa-solid fa-envelope"></i> Messages <span class="badge" id="unreadBadge"></span></a>
+      <a class="side-link" data-target="missions"><i class="fa-solid fa-rocket"></i> My Missions</a>
+      <a class="side-link" data-target="billing"><i class="fa-solid fa-file-invoice-dollar"></i> Billing</a>
+      <a class="side-link" data-target="notifications"><i class="fa-solid fa-bell"></i> Notifications</a>
+      <div class="sidebar-divider"></div>
+      <a class="side-link" data-target="settings"><i class="fa-solid fa-gear"></i> Settings</a>
+    </nav>
+
+    <button class="btn btn-outline full logout-btn" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ===== MAIN ===== -->
+  <div class="dash-main">
+    <header class="dash-topbar">
+      <button class="hamburger" id="sidebarToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <div class="topbar-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search your missions, messages...">
+      </div>
+      <div class="topbar-actions">
+        <a href="404.html" class="icon-btn" aria-label="Notifications"><i class="fa-solid fa-bell"></i><span class="dot-badge"></span></a>
+        <div class="profile-chip">
+          <div class="avatar" id="userAvatar">U</div>
+          <div class="profile-text">
+            <strong id="userName">User</strong>
+            <span id="userRole">Mission User</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="dash-content">
+
+      <!-- ===== OVERVIEW ===== -->
+      <section class="dash-section active" id="overview">
+        <div class="dash-welcome" data-aos="fade-up">
+          <h1>Welcome back, <span class="accent" id="welcomeName">there</span></h1>
+          <p>Here's the latest on your missions and messages.</p>
+        </div>
+
+        <div class="stats-grid dash-stats">
+          <div class="stat-box"><i class="fa-solid fa-rocket"></i><span class="hud-num" data-count="3">0</span><p>Active Missions</p></div>
+          <div class="stat-box"><i class="fa-solid fa-box"></i><span class="hud-num" data-count="2">0</span><p>Payloads in Integration</p></div>
+          <div class="stat-box"><i class="fa-solid fa-envelope"></i><span class="hud-num" data-count="2">0</span><p>New Messages</p></div>
+          <div class="stat-box"><i class="fa-solid fa-circle-check"></i><span class="hud-num" data-count="87">0</span><p>% Profile Complete</p></div>
+        </div>
+
+        <div class="dash-grid-2">
+          <div class="dash-panel">
+            <h3>Recent Activity</h3>
+            <div class="activity-list">
+              <div class="activity-row">
+                <div class="activity-icon"><i class="fa-solid fa-box"></i></div>
+                <div class="activity-body"><strong>Payload integration slot confirmed</strong><span>LUMEN NET — next month</span></div>
+                <span class="activity-time">24m ago</span>
+              </div>
+              <div class="activity-row">
+                <div class="activity-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                <div class="activity-body"><strong>Invoice #A-2291 issued</strong><span>Due within 30 days</span></div>
+                <span class="activity-time">2h ago</span>
+              </div>
+              <div class="activity-row">
+                <div class="activity-icon"><i class="fa-solid fa-vial"></i></div>
+                <div class="activity-body"><strong>Thermal test results ready</strong><span>No anomalies flagged — cleared for next phase</span></div>
+                <span class="activity-time">7h ago</span>
+              </div>
+              <div class="activity-row">
+                <div class="activity-icon"><i class="fa-solid fa-file-lines"></i></div>
+                <div class="activity-body"><strong>Documentation reminder</strong><span>Final forms due Friday, 5pm ET</span></div>
+                <span class="activity-time">1d ago</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-panel">
+            <h3>Quick Actions</h3>
+            <div class="quick-actions">
+              <a href="404.html" class="quick-action-btn" type="button"><i class="fa-solid fa-plus"></i> Submit new payload request</a>
+              <a href="404.html" class="quick-action-btn" type="button"><i class="fa-solid fa-file-arrow-up"></i> Upload documentation</a>
+              <a href="404.html" class="quick-action-btn" type="button"><i class="fa-solid fa-headset"></i> Message mission support</a>
+              <a href="404.html" class="quick-action-btn" type="button"><i class="fa-solid fa-file-invoice"></i> View invoices</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== MESSAGES (dynamic) ===== -->
+      <section class="dash-section" id="messages">
+        <div class="dash-welcome" data-aos="fade-up">
+          <h1>Messages</h1>
+          <p>Updates from mission support, engineering and billing — all in one place.</p>
+        </div>
+
+        <div class="email-toolbar">
+          <div class="email-tabs">
+            <button class="email-tab active" data-filter="all">All</button>
+            <button class="email-tab" data-filter="unread">Unread</button>
+            <button class="email-tab" data-filter="starred">Starred</button>
+          </div>
+          <div class="email-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="emailSearchInput" placeholder="Search messages...">
+          </div>
+        </div>
+
+        <div class="email-layout">
+          <div class="email-list" id="emailList"><!-- rendered dynamically by dashboard.js --></div>
+          <div class="email-detail" id="emailDetail"><!-- rendered dynamically by dashboard.js --></div>
+        </div>
+      </section>
+
+      <!-- ===== MY MISSIONS ===== -->
+      <section class="dash-section" id="missions">
+        <div class="dash-welcome" data-aos="fade-up">
+          <h1>My Missions</h1>
+          <p>Everything you currently have in flight with STACKLY.</p>
+        </div>
+
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr><th>Mission</th><th>Type</th><th>Status</th><th>Next Milestone</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>LUMEN NET Payload — Batch 7</td><td>Constellation</td><td><span class="status-chip on">On Track</span></td><td>Integration window — next month</td></tr>
+              <tr><td>Research Instrument — Thermal Suite</td><td>Science Payload</td><td><span class="status-chip on">Cleared</span></td><td>Final documentation — Friday</td></tr>
+              <tr><td>NOVA I Ride-Share Slot</td><td>Rideshare Launch</td><td><span class="status-chip pending">Pending Review</span></td><td>Mass &amp; power spec upload</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== BILLING ===== -->
+      <section class="dash-section" id="billing">
+        <div class="dash-welcome" data-aos="fade-up">
+          <h1>Billing</h1>
+          <p>Your invoices and payment history with STACKLY Aerospace.</p>
+        </div>
+
+        <div class="stats-grid dash-stats">
+          <div class="stat-box"><i class="fa-solid fa-sack-dollar"></i><span class="hud-num" data-count="128">0</span><p>Total Invoices (K USD)</p></div>
+          <div class="stat-box"><i class="fa-solid fa-file-invoice"></i><span class="hud-num" data-count="2">0</span><p>Open Invoices</p></div>
+          <div class="stat-box"><i class="fa-solid fa-calendar-check"></i><span class="hud-num" data-count="14">0</span><p>Days to Next Payment</p></div>
+        </div>
+
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr><th>Invoice</th><th>Description</th><th>Amount</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr class="invoice-row"><td>#A-2291</td><td>Launch services — LUMEN NET Batch 7</td><td>$42,000</td><td><span class="status-chip pending">Due in 14 days</span></td></tr>
+              <tr class="invoice-row"><td>#A-2278</td><td>Payload integration — Thermal Suite</td><td>$18,500</td><td><span class="status-chip pending">Due in 30 days</span></td></tr>
+              <tr class="invoice-row"><td>#A-2244</td><td>Rideshare deposit — NOVA I</td><td>$25,000</td><td><span class="status-chip on">Paid</span></td></tr>
+              <tr class="invoice-row"><td>#A-2201</td><td>Q2 integration services</td><td>$36,200</td><td><span class="status-chip on">Paid</span></td></tr>
+              <tr class="invoice-row"><td>#A-2158</td><td>Mission planning consultation</td><td>$6,400</td><td><span class="status-chip on">Paid</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== NOTIFICATIONS ===== -->
+      <section class="dash-section" id="notifications">
+        <div class="dash-welcome" data-aos="fade-up">
+          <h1>Notifications</h1>
+          <p>System and mission alerts relevant to your account.</p>
+        </div>
+
+        <div class="dash-panel">
+          <div class="notif-list">
+            <div class="notif-item unread">
+              <div class="notif-icon info"><i class="fa-solid fa-box"></i></div>
+              <div class="notif-body"><strong>Integration window confirmed</strong><span>Your LUMEN NET payload slot is locked in for next month.</span></div>
+              <span class="notif-time">24m ago</span>
+            </div>
+            <div class="notif-item unread">
+              <div class="notif-icon warning"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+              <div class="notif-body"><strong>Invoice #A-2291 issued</strong><span>Payment due within 30 days of receipt.</span></div>
+              <span class="notif-time">2h ago</span>
+            </div>
+            <div class="notif-item">
+              <div class="notif-icon success"><i class="fa-solid fa-circle-check"></i></div>
+              <div class="notif-body"><strong>Thermal testing passed</strong><span>No anomalies flagged — cleared for the next integration phase.</span></div>
+              <span class="notif-time">7h ago</span>
+            </div>
+            <div class="notif-item">
+              <div class="notif-icon warning"><i class="fa-solid fa-clock"></i></div>
+              <div class="notif-body"><strong>Documentation due Friday</strong><span>Final forms are due Friday at 5pm ET.</span></div>
+              <span class="notif-time">1d ago</span>
+            </div>
+            <div class="notif-item">
+              <div class="notif-icon info"><i class="fa-solid fa-calendar"></i></div>
+              <div class="notif-body"><strong>Partner briefing webinar</strong><span>Quarterly roadmap briefing scheduled for next week.</span></div>
+              <span class="notif-time">3d ago</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SETTINGS ===== -->
+      <section class="dash-section" id="settings">
+        <div class="dash-welcome" data-aos="fade-up">
+          <h1>Settings</h1>
+          <p>Update your profile details for the console.</p>
+        </div>
+
+        <div class="dash-panel">
+          <div class="settings-grid">
+            <div class="input-group">
+              <label>Full Name</label>
+              <div class="input-wrap"><i class="fa-solid fa-user"></i><input type="text" placeholder="Your name"></div>
+            </div>
+            <div class="input-group">
+              <label>Email Address</label>
+              <div class="input-wrap"><i class="fa-solid fa-envelope"></i><input type="email" placeholder="you@company.com"></div>
+            </div>
+            <div class="input-group full">
+              <label>Organization</label>
+              <div class="input-wrap"><i class="fa-solid fa-building"></i><input type="text" placeholder="Your organization"></div>
+            </div>
+          </div>
+          <a href="404.html" class="btn btn-primary mt-sm" type="button"><i class="fa-solid fa-floppy-disk"></i> Save Changes</a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>

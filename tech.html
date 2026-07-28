@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technology — STACKLY AEROSPACE</title>
+<meta name="description" content="Propulsion, avionics, autonomy and R&D behind STACKLY Aerospace's launch vehicles and satellites.">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="traj-marker" id="trajMarker"><i class="fa-solid fa-satellite"></i></div>
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<div class="preloader" id="preloader">
+  <div class="preloader-inner">
+    <div class="preload-ring"></div>
+    <span class="preload-text">STACKLY</span>
+  </div>
+</div>
+
+<!-- ===== HEADER (same as index.html) ===== -->
+<header class="site-header" id="siteHeader">
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+  <img src="Assest/stackly-logo-orange.webp" alt="Stackly logo"></a>
+
+    <ul class="nav-links nav-center">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="capabilities.html">Capabilities</a></li>
+      <li><a href="tech.html" class="active">Technology</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <div class="nav-cta">
+      <a href="login.html" class="btn btn-login"><i class="fa-solid fa-user-astronaut"></i> Login</a>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="capabilities.html">Capabilities</a></li>
+      <li><a href="tech.html" class="active">Technology</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="login.html" class="btn btn-login full"><i class="fa-solid fa-user-astronaut"></i> Login</a>
+  </div>
+</header>
+
+<svg class="trajectory-svg" id="trajectorySvg" viewBox="0 0 100 4000" preserveAspectRatio="none">
+  <path d="M 50 0 L 50 4000" stroke="url(#trajGrad)" stroke-width="0.4" fill="none" stroke-dasharray="1 3"/>
+  <defs>
+    <linearGradient id="trajGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF5A1F"/>
+      <stop offset="100%" stop-color="#FF5A1F" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- ===================================================== -->
+<!-- 1. HERO -->
+<!-- ===================================================== -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <img src="Assest/rocket_night_launch.webp" alt="Starry night sky" class="hero-img">
+    <div class="hero-overlay"></div>
+    <div class="starfield" id="starfield"></div>
+  </div>
+
+  <div class="hero-float" id="heroFloat">
+    <div class="float-chip chip-1" data-depth="30">
+      <img src="Assest/satellite_earth.webp" alt="Satellite avionics">
+    </div>
+    <div class="float-chip chip-2" data-depth="55">
+      <img src="Assest/mission_controller.webp" alt="Flight console">
+    </div>
+    <div class="float-chip chip-3" data-depth="20">
+      <img src="Assest/starry_arch.webp" alt="Milky Way">
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <span class="eyebrow" data-aos="fade-down"><i class="fa-solid fa-microchip"></i> R&amp;D DIVISION</span>
+    <h1 class="hero-title">
+      <span class="reveal-line" data-split>PROPULSION THAT</span>
+      <span class="reveal-line accent" data-split>REWRITES PHYSICS</span>
+    </h1>
+    <p class="hero-sub" data-aos="fade-up" data-aos-delay="300">
+      Methalox engines, triple-redundant flight computers, and autonomous
+      guidance software — the technology stack that turns "reusable" from
+      a marketing word into a flight log.
+    </p>
+    <div class="hero-actions" data-aos="fade-up" data-aos-delay="450">
+      <a href="contact.html" class="btn btn-primary">See the Engine <i class="fa-solid fa-arrow-down"></i></a>
+      <a href="contact.html" class="btn btn-outline"><i class="fa-solid fa-flask"></i> R&amp;D Roadmap</a>
+    </div>
+  </div>
+
+  <div class="hero-hud">
+    <div class="hud-stat"><span class="hud-num" data-count="47">0</span><span class="hud-label">Patents Filed</span></div>
+    <div class="hud-stat"><span class="hud-num" data-count="327">0</span><span class="hud-label">Isp (seconds)</span></div>
+    <div class="hud-stat"><span class="hud-num" data-count="20">0</span><span class="hud-label">Flights per Booster</span></div>
+  </div>
+
+  <div class="scroll-cue"><span>SCROLL</span><i class="fa-solid fa-chevron-down"></i></div>
+</section>
+
+<div class="ticker-strip">
+  <div class="ticker-track">
+    <span>METHALOX PROPULSION <i class="fa-solid fa-fire"></i></span>
+    <span>TRIPLE-REDUNDANT AVIONICS <i class="fa-solid fa-microchip"></i></span>
+    <span>AUTONOMOUS GUIDANCE <i class="fa-solid fa-robot"></i></span>
+    <span>47 PATENTS FILED <i class="fa-solid fa-file-shield"></i></span>
+    <span>METHALOX PROPULSION <i class="fa-solid fa-fire"></i></span>
+    <span>TRIPLE-REDUNDANT AVIONICS <i class="fa-solid fa-microchip"></i></span>
+    <span>AUTONOMOUS GUIDANCE <i class="fa-solid fa-robot"></i></span>
+    <span>47 PATENTS FILED <i class="fa-solid fa-file-shield"></i></span>
+  </div>
+</div>
+
+<!-- ===================================================== -->
+<!-- 2. PROPULSION — RADIAL PERFORMANCE RINGS (new) -->
+<!-- ===================================================== -->
+<section class="section propulsion" id="propulsion">
+  <div class="container split">
+    <div class="split-media">
+      <div class="media-frame reveal-img glow">
+        <img src="Assest/space_shuttle_launch.webp" alt="Engine ignition" loading="lazy">
+      </div>
+    </div>
+    <div class="split-text">
+      <span class="section-tag" data-aos="fade-up"><i class="fa-solid fa-chevron-right"></i> PROPULSION</span>
+      <h2 data-aos="fade-up">Engine performance, <span class="accent">measured honestly</span></h2>
+      <p data-aos="fade-up" data-aos-delay="150">
+        Every number below comes from static-fire test data, not spec-sheet
+        marketing. Hover a ring for the flight-proven figure behind it.
+      </p>
+
+      <div class="ring-grid" data-aos="fade-up" data-aos-delay="250">
+        <div class="ring-item">
+          <svg class="ring-svg" viewBox="0 0 120 120">
+            <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+            <circle class="ring-fill" data-ring="92" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <span class="ring-value">92%</span>
+          <span class="ring-label">Thrust Efficiency</span>
+        </div>
+        <div class="ring-item">
+          <svg class="ring-svg" viewBox="0 0 120 120">
+            <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+            <circle class="ring-fill" data-ring="85" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <span class="ring-value">327s</span>
+          <span class="ring-label">Specific Impulse</span>
+        </div>
+        <div class="ring-item">
+          <svg class="ring-svg" viewBox="0 0 120 120">
+            <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+            <circle class="ring-fill" data-ring="97" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <span class="ring-value">97%</span>
+          <span class="ring-label">Reusability Rate</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<!-- 3. LEGACY VS STACKLY — DRAG COMPARISON SLIDER (new) -->
+<!-- ===================================================== -->
+<section class="section compare" id="compare">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <span class="section-tag"><i class="fa-solid fa-chevron-right"></i> THEN VS NOW</span>
+      <h2>Drag to see how mission ops evolved</h2>
+    </div>
+
+    <div class="compare-slider" id="compareSlider" data-aos="zoom-in">
+      <div class="compare-after">
+        <img src="Assest/mission_control.webp" alt="Modern STACKLY mission control">
+        <span class="compare-tag right">STACKLY — 2026</span>
+      </div>
+      <div class="compare-before" id="compareBefore">
+        <img src="Assest/mission_controller.webp" alt="Legacy mission control">
+        <span class="compare-tag left">LEGACY OPS</span>
+      </div>
+      <div class="compare-handle" id="compareHandle">
+        <i class="fa-solid fa-arrows-left-right"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<!-- 4. AVIONICS & AUTONOMY — PARTICLE NETWORK (new) -->
+<!-- ===================================================== -->
+<section class="section avionics" id="avionics">
+  <canvas class="network-canvas" id="networkCanvas"></canvas>
+  <div class="container split">
+    <div class="split-text">
+      <span class="section-tag" data-aos="fade-up"><i class="fa-solid fa-chevron-right"></i> AVIONICS &amp; AUTONOMY</span>
+      <h2 data-aos="fade-up">A flight computer that <span class="accent">never flies alone</span></h2>
+      <p data-aos="fade-up" data-aos-delay="150">
+        Three independent flight computers vote on every command in real time.
+        If one disagrees, the other two override it before the anomaly ever
+        reaches a control surface.
+      </p>
+      <ul class="check-list" data-aos="fade-up" data-aos-delay="250">
+        <li><i class="fa-solid fa-circle-check"></i> Triple-modular redundant compute</li>
+        <li><i class="fa-solid fa-circle-check"></i> Autonomous abort &amp; re-entry guidance</li>
+        <li><i class="fa-solid fa-circle-check"></i> Formally-verified flight software core</li>
+      </ul>
+      <a href="contact.html" class="btn btn-primary">Avionics Whitepaper <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="split-media">
+      <div class="media-frame reveal-img">
+        <img src="Assest/satellite_orbit.webp" alt="Satellite avionics" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<!-- 5. LIVE TELEMETRY FEED — TYPEWRITER (new) -->
+<!-- ===================================================== -->
+<section class="section telemetry" id="telemetry">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <span class="section-tag"><i class="fa-solid fa-chevron-right"></i> WHAT THE COMPUTER SEES</span>
+      <h2>A simulated ascent, decoded live</h2>
+    </div>
+
+    <div class="terminal" data-aos="fade-up">
+      <div class="terminal-bar">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        <span class="terminal-title">FLIGHT_COMPUTER_01 — nominal</span>
+      </div>
+      <div class="terminal-body" id="terminalBody"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<!-- 6. R&D ROADMAP — DRAG-SCROLL GALLERY (new) -->
+<!-- ===================================================== -->
+<section class="section roadmap" id="roadmap">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <span class="section-tag"><i class="fa-solid fa-chevron-right"></i> R&amp;D ROADMAP</span>
+      <h2>Drag to explore what's next</h2>
+    </div>
+  </div>
+
+  <div class="roadmap-track" id="roadmapTrack">
+    <div class="roadmap-card">
+      <span class="roadmap-year">2026</span>
+      <i class="fa-solid fa-user-astronaut"></i>
+      <h4>Crewed Certification</h4>
+      <p>Human-rating review for short-duration orbital missions enters final phase.</p>
+    </div>
+    <div class="roadmap-card">
+      <span class="roadmap-year">2027</span>
+      <i class="fa-solid fa-recycle"></i>
+      <h4>Full-Stack Reuse</h4>
+      <p>Second-stage recovery testing begins, targeting a fully reusable vehicle.</p>
+    </div>
+    <div class="roadmap-card">
+      <span class="roadmap-year">2028</span>
+      <i class="fa-solid fa-tower-broadcast"></i>
+      <h4>Optical Inter-Satellite Links</h4>
+      <p>Laser crosslinks between LUMEN NET satellites cut latency by 40%.</p>
+    </div>
+    <div class="roadmap-card">
+      <span class="roadmap-year">2029</span>
+      <i class="fa-solid fa-gauge-high"></i>
+      <h4>Next-Gen Engine</h4>
+      <p>A higher thrust-to-weight methalox engine begins qualification testing.</p>
+    </div>
+    <div class="roadmap-card">
+      <span class="roadmap-year">2030</span>
+      <i class="fa-solid fa-warehouse"></i>
+      <h4>In-Orbit Servicing</h4>
+      <p>Robotic servicing vehicle extends satellite life without a relaunch.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<!-- 7. INNOVATION AT SCALE (stats) -->
+<!-- ===================================================== -->
+<section class="section stats" id="innovation">
+  <div class="stats-bg">
+    <img src="Assest/milky_way.webp" alt="Night sky" loading="lazy">
+  </div>
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <span class="section-tag"><i class="fa-solid fa-chevron-right"></i> INNOVATION AT SCALE</span>
+      <h2>The R&amp;D division in numbers</h2>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-box" data-aos="fade-up">
+        <i class="fa-solid fa-file-shield"></i>
+        <span class="hud-num" data-count="47">0</span>
+        <p>Patents Filed</p>
+      </div>
+      <div class="stat-box" data-aos="fade-up" data-aos-delay="100">
+        <i class="fa-solid fa-flask"></i>
+        <span class="hud-num" data-count="310">0</span>
+        <p>Prototypes Built</p>
+      </div>
+      <div class="stat-box" data-aos="fade-up" data-aos-delay="200">
+        <i class="fa-solid fa-user-graduate"></i>
+        <span class="hud-num" data-count="180">0</span>
+        <p>R&amp;D Engineers</p>
+      </div>
+      <div class="stat-box" data-aos="fade-up" data-aos-delay="300">
+        <i class="fa-solid fa-clock"></i>
+        <span class="hud-num" data-count="42000">0</span>
+        <p>Test Hours Logged</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<!-- 8. CTA -->
+<!-- ===================================================== -->
+<section class="section cta-band" id="tech-cta">
+  <div class="container cta-inner" data-aos="zoom-in">
+    <span class="section-tag"><i class="fa-solid fa-chevron-right"></i> WORK WITH R&amp;D</span>
+    <h2>Building something that needs <span class="accent">flight-proven technology?</span></h2>
+    <p>Our propulsion and avionics teams license core technology to partner programs.</p>
+    <div class="hero-actions">
+      <a href="contact.html" class="btn btn-primary">Talk to R&amp;D <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="capabilities.html" class="btn btn-outline"><i class="fa-solid fa-layer-group"></i> View Capabilities</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER (same as index.html) ===== -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+<a href="tech.html" class="logo">
+  <img src="Assest/stackly-logo-orange.webp" alt="Stackly logo"></a>
+  <p>Engineering the vehicles, satellites and systems that carry humanity into space.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <a href="about.html">About</a>
+      <a href="404.html">Careers</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h5>Programs</h5>
+      <a href="capabilities.html">Launch Vehicles</a>
+      <a href="contact.html">Satellites</a>
+      <a href="tech.html">Avionics</a>
+    </div>
+    <div class="footer-col">
+      <h5>Newsletter</h5>
+      <p>Get mission updates in your inbox.</p>
+      <div class="footer-form">
+        <input type="email" placeholder="Email address">
+        <a href="404.html" aria-label="Subscribe"><i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 STACKLY Aerospace. All rights reserved.</p>
+    <button id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

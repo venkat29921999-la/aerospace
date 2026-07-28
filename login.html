@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — STACKLY AEROSPACE</title>
+<meta name="description" content="Secure access to the STACKLY Aerospace mission console.">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+
+<div class="starfield" id="starfield"></div>
+
+<header class="auth-header">
+  <a href="index.html#home" class="logo">
+  <img src="Assest/stackly-logo-orange.webp" alt="Stackly logo"></a>
+  <a href="index.html" class="btn btn-outline back-home"><i class="fa-solid fa-arrow-left"></i> <span class="back-home-text">Back to Home</span></a>
+</header>
+
+<main class="auth-main">
+  <div class="auth-card" data-aos="zoom-in">
+
+    <div class="auth-visual">
+      <img src="Assest/mission_controller.webp" alt="Mission control console">
+      <div class="auth-orbit"></div>
+      <div class="auth-visual-content">
+        <span class="eyebrow"><i class="fa-solid fa-shield-halved"></i> SECURE CONSOLE ACCESS</span>
+        <h2>Every mission starts with a <span class="accent">verified login</span></h2>
+        <p>Sign in to track launches, manage payload integration and message mission control directly.</p>
+        <ul class="check-list">
+          <li><i class="fa-solid fa-circle-check"></i> Encrypted session handling</li>
+          <li><i class="fa-solid fa-circle-check"></i> Role-based mission dashboards</li>
+          <li><i class="fa-solid fa-circle-check"></i> 24/7 mission operations support</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="auth-form-panel">
+      <span class="section-tag"><i class="fa-solid fa-chevron-right"></i> SECURE ACCESS</span>
+      <h1>Mission Login</h1>
+      <p>Enter your credentials and choose your console role to continue.</p>
+
+      <div class="auth-toast" id="authToast"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="role-toggle" id="loginRoleToggle">
+          <button type="button" class="role-btn active" data-role="user"><i class="fa-solid fa-user-astronaut"></i> User</button>
+          <button type="button" class="role-btn" data-role="admin"><i class="fa-solid fa-user-shield"></i> Admin</button>
+        </div>
+
+        <div class="input-group">
+          <label for="loginEmail">Email Address</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" id="loginEmail" placeholder="you@company.com" autocomplete="email">
+          </div>
+          <span class="field-error" id="loginEmailError"></span>
+        </div>
+
+        <div class="input-group">
+          <label for="loginPassword">Password</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password">
+            <button type="button" class="pwd-toggle" id="loginPwdToggle" aria-label="Show password"><i class="fa-solid fa-eye"></i></button>
+          </div>
+          <span class="field-error" id="loginPasswordError"></span>
+        </div>
+
+        <div class="form-meta">
+          <label class="checkbox-row"><input type="checkbox" id="rememberMe"><span>Remember me</span></label>
+          <a href="404.html" class="forgot-link">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary full auth-submit" id="loginSubmit">
+          <span class="btn-label">Access Console <i class="fa-solid fa-arrow-right"></i></span>
+          <span class="btn-spinner"></span>
+        </button>
+      </form>
+
+      <p class="auth-switch">New to mission control? <a href="signup.html">Create an account</a></p>
+    </div>
+
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

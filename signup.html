@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account — STACKLY AEROSPACE</title>
+<meta name="description" content="Create an STACKLY Aerospace mission console account.">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+
+<div class="starfield" id="starfield"></div>
+
+<header class="auth-header">
+  <a href="index.html#home" class="logo">
+  <img src="Assest/stackly-logo-orange.webp" alt="Stackly logo"></a>
+  <a href="index.html" class="btn btn-outline back-home"><i class="fa-solid fa-arrow-left"></i> <span class="back-home-text">Back to Home</span></a>
+</header>
+
+<main class="auth-main">
+  <div class="auth-card" data-aos="zoom-in">
+
+    <div class="auth-visual">
+      <img src="Assest/space_shuttle_launch.webp" alt="Spacecraft assembly">
+      <div class="auth-orbit"></div>
+      <div class="auth-visual-content">
+        <span class="eyebrow"><i class="fa-solid fa-rocket"></i> JOIN THE MISSION</span>
+        <h2>Create an account and <span class="accent">get mission-ready</span></h2>
+        <p>Set up your console access once, and switch between user and admin views without losing your place.</p>
+        <ul class="check-list">
+          <li><i class="fa-solid fa-circle-check"></i> One account, role-based dashboards</li>
+          <li><i class="fa-solid fa-circle-check"></i> Direct line to mission engineers</li>
+          <li><i class="fa-solid fa-circle-check"></i> Real-time launch &amp; payload updates</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="auth-form-panel">
+      <span class="section-tag"><i class="fa-solid fa-chevron-right"></i> CREATE ACCOUNT</span>
+      <h1>Join Mission Control</h1>
+      <p>Fill in your details below to set up console access.</p>
+
+      <div class="auth-toast" id="authToast"></div>
+
+      <form id="signupForm" novalidate>
+        <div class="role-toggle" id="signupRoleToggle">
+          <button type="button" class="role-btn active" data-role="user"><i class="fa-solid fa-user-astronaut"></i> User</button>
+          <button type="button" class="role-btn" data-role="admin"><i class="fa-solid fa-user-shield"></i> Admin</button>
+        </div>
+
+        <div class="input-group">
+          <label for="signupName">Full Name</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" id="signupName" placeholder="Jane Ortiz" autocomplete="name">
+          </div>
+          <span class="field-error" id="signupNameError"></span>
+        </div>
+
+        <div class="input-group">
+          <label for="signupEmail">Email Address</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" id="signupEmail" placeholder="you@company.com" autocomplete="email">
+          </div>
+          <span class="field-error" id="signupEmailError"></span>
+        </div>
+
+        <div class="input-group">
+          <label for="signupPassword">Password</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="signupPassword" placeholder="••••••••" autocomplete="new-password">
+            <button type="button" class="pwd-toggle" id="signupPwdToggle" aria-label="Show password"><i class="fa-solid fa-eye"></i></button>
+          </div>
+          <div class="pwd-strength" id="pwdStrength"><span></span><span></span><span></span></div>
+          <span class="field-error" id="signupPasswordError"></span>
+        </div>
+
+        <div class="input-group">
+          <label for="signupConfirmPassword">Confirm Password</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="signupConfirmPassword" placeholder="••••••••" autocomplete="new-password">
+            <button type="button" class="pwd-toggle" id="signupConfirmPwdToggle" aria-label="Show password"><i class="fa-solid fa-eye"></i></button>
+          </div>
+          <span class="field-error" id="signupConfirmError"></span>
+        </div>
+
+        <div class="form-meta">
+          <label class="checkbox-row"><input type="checkbox" id="agreeTerms"><span>I agree to the mission terms &amp; privacy policy</span></label>
+        </div>
+
+        <button type="submit" class="btn btn-primary full auth-submit" id="signupSubmit">
+          <span class="btn-label">Create Account <i class="fa-solid fa-arrow-right"></i></span>
+          <span class="btn-spinner"></span>
+        </button>
+      </form>
+
+      <p class="auth-switch">Already have an account? <a href="login.html">Sign in</a></p>
+    </div>
+
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

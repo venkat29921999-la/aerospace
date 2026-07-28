@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — Signal Lost | STACKLY AEROSPACE</title>
+<meta name="description" content="The page you're looking for has drifted out of orbit.">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="404.css">
+</head>
+<body class="error-body">
+
+<div class="starfield" id="starfield"></div>
+<div class="error-debris" id="errorDebris"></div>
+
+<header class="error-header">
+  <a href="index.html" class="logo">
+    <i class="fa-solid fa-shuttle-space"></i>
+    <span>STACKLY<em>AEROSPACE</em></span>
+  </a>
+</header>
+
+<main class="error-main">
+  <div class="error-card">
+
+    <div class="error-visual">
+      <div class="error-visual-ring ring-outer"></div>
+      <div class="error-visual-ring"></div>
+      <div class="error-visual-frame">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bruce McCandless II during EVA in 1984.jpg?width=400" alt="Astronaut adrift in space">
+      </div>
+    </div>
+
+    <span class="eyebrow error-eyebrow"><i class="fa-solid fa-satellite-dish"></i> TELEMETRY LOST</span>
+
+    <h1 class="error-code">4<span>0</span>4</h1>
+
+    <h2 class="error-title">This coordinate isn't on our flight plan</h2>
+    <p class="error-desc">
+      The page you're looking for has either drifted out of orbit or never existed
+      in this sector. Let's get you back on a known trajectory.
+    </p>
+
+    <div class="error-actions">
+      <a href="index.html" class="btn btn-primary"><i class="fa-solid fa-house"></i> Back to Home</a>
+      <button type="button" class="btn btn-outline" id="goBackBtn"><i class="fa-solid fa-arrow-left"></i> Back to Previous Page</button>
+    </div>
+
+    <div class="error-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="capabilities.html">Capabilities</a>
+      <a href="tech.html">Technology</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <div class="error-readout">
+      <span class="dot"></span> ERR_CODE: 404 · SIGNAL_LOST<span class="blink-cursor"></span>
+    </div>
+
+  </div>
+</main>
+
+<script>
+  // Starfield background (matches the rest of the site)
+  (function () {
+    var starfield = document.getElementById('starfield');
+    if (!starfield) return;
+    var count = window.innerWidth < 640 ? 40 : 80;
+    for (var i = 0; i < count; i++) {
+      var star = document.createElement('span');
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDelay = (Math.random() * 3) + 's';
+      star.style.width = star.style.height = (Math.random() * 2 + 1) + 'px';
+      starfield.appendChild(star);
+    }
+  })();
+
+  // Drifting debris particles for extra atmosphere
+  (function () {
+    var debris = document.getElementById('errorDebris');
+    if (!debris) return;
+    var count = window.innerWidth < 640 ? 10 : 18;
+    for (var i = 0; i < count; i++) {
+      var dot = document.createElement('span');
+      dot.style.left = Math.random() * 100 + '%';
+      dot.style.bottom = '-10px';
+      dot.style.animationDuration = (8 + Math.random() * 10) + 's';
+      dot.style.animationDelay = (Math.random() * 10) + 's';
+      debris.appendChild(dot);
+    }
+  })();
+
+  // Back to previous page (falls back to home if there's no history)
+  document.getElementById('goBackBtn').addEventListener('click', function () {
+    if (document.referrer && document.referrer.indexOf(window.location.host) !== -1) {
+      window.history.back();
+    } else if (window.history.length > 1) {
+      window.history.back();
+    } else {
+      window.location.href = 'index.html';
+    }
+  });
+</script>
+</body>
+</html>

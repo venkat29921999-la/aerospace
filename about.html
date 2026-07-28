@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About STACKLY AEROSPACE — Engineering Beyond Orbit</title>
+<meta name="description" content="The story, mission, values, leadership and global facilities behind STACKLY Aerospace.">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="traj-marker" id="trajMarker"><i class="fa-solid fa-satellite"></i></div>
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<div class="preloader" id="preloader">
+  <div class="preloader-inner">
+    <div class="preload-ring"></div>
+    <span class="preload-text">STACKLY</span>
+  </div>
+</div>
+
+<!-- ===== HEADER (same as index.html) ===== -->
+<header class="site-header" id="siteHeader">
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+  <img src="Assest/stackly-logo-orange.webp" alt="Stackly logo"></a>
+
+    <ul class="nav-links nav-center">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="capabilities.html">Capabilities</a></li>
+      <li><a href="tech.html">Technology</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <div class="nav-cta">
+      <a href="login.html" class="btn btn-login"><i class="fa-solid fa-user-astronaut"></i> Login</a>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="capabilities.html">Capabilities</a></li>
+      <li><a href="tech.html">Technology</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="login.html" class="btn btn-login full"><i class="fa-solid fa-user-astronaut"></i> Login</a>
+  </div>
+</header>
+
+<svg class="trajectory-svg" id="trajectorySvg" viewBox="0 0 100 4000" preserveAspectRatio="none">
+  <path d="M 50 0 L 50 4000" stroke="url(#trajGrad)" stroke-width="0.4" fill="none" stroke-dasharray="1 3"/>
+  <defs>
+    <linearGradient id="trajGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF5A1F"/>
+      <stop offset="100%" stop-color="#FF5A1F" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- ===================================================== -->
+<!-- 1. ABOUT HERO -->
+<!-- ===================================================== -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <img src="Assest/rocket_night_launch.webp" alt="Rocket launch" class="hero-img">
+    <div class="hero-overlay"></div>
+    <div class="starfield" id="starfield"></div>
+  </div>
+
+  <div class="hero-float" id="heroFloat">
+    <div class="float-chip chip-1" data-depth="30">
+      <img src="Assest/mission_controller.webp" alt="Mission control">
+    </div>
+    <div class="float-chip chip-2" data-depth="55">
+      <img src="Assest/satellite_cleanroom.webp" alt="Spacecraft assembly">
+    </div>
+    <div class="float-chip chip-3" data-depth="20">
+      <img src="Assest/astronaut_spacewalk.webp" alt="Astronaut spacewalk">
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <span class="eyebrow" data-aos="fade-down"><i class="fa-solid fa-book-open"></i> OUR STORY</span>
+    <h1 class="hero-title">
+      <span class="reveal-line" data-split>WE ARE</span>
+      <span class="reveal-line accent" data-split>STACKLY AEROSPACE</span>
+    </h1>
+    <p class="hero-sub" data-aos="fade-up" data-aos-delay="300">
+      Eighteen years ago, four engineers set out to make space routine. Today
+      we're a full-stack aerospace company — vehicles, satellites, avionics,
+      and the people who refuse to call anything "close enough."
+    </p>
+    <div class="hero-actions" data-aos="fade-up" data-aos-delay="450">
+      <button class="btn btn-primary">Meet the Team <i class="fa-solid fa-arrow-right"></i></button>
+      <button class="btn btn-outline"><i class="fa-solid fa-circle-play"></i> Our Journey</button>
+    </div>
+  </div>
+
+  <div class="hero-hud">
+    <div class="hud-stat"><span class="hud-num" data-count="18">0</span><span class="hud-label">Years in Orbit</span></div>
+    <div class="hud-stat"><span class="hud-num" data-count="1200">0</span><span class="hud-label">Engineers</span></div>
+    <div class="hud-stat"><span class="hud-num" data-count="6">0</span><span class="hud-label">Global Sites</span></div>
+  </div>
+
+  <div class="scroll-cue"><span>SCROLL</span><i class="fa-solid fa-chevron-down"></i></div>
+</section>
+
+<div class="ticker-strip">
+  <div class="ticker-track">
+    <span>FOUNDED 2008 <i class="fa-solid fa-flag"></i></span>
+    <span>FIRST LAUNCH 2014 <i class="fa-solid fa-rocket"></i></span>
+    <span>1,200+ ENGINEERS <i class="fa-solid fa-users"></i></span>
+    <span>6 GLOBAL FACILITIES <i class="fa-solid fa-earth-americas"></i></span>
+    <span>18 YEARS IN ORBIT <i class="fa-solid fa-satellite"></i></span>
+    <span>FOUNDED 2008 <i class="fa-solid fa-flag"></i></span>
+    <span>FIRST LAUNCH 2014 <i class="fa-solid fa-rocket"></i></span>
+    <span>1,200+ ENGINEERS <i class="fa-solid fa-users"></i></span>
+    <span>6 GLOBAL FACILITIES <i class="fa-solid fa-earth-americas"></i></span>
+    <span>18 YEARS IN ORBIT <i class="fa-solid fa-satellite"></i></span>
+  </div>
+</div>
+
+<!-- ===================================================== -->
+<!-- 2. OUR STORY -->
+<!-- ===================================================== -->
+<section class="section about" id="story">
+  <div class="container split">
+    <div class="split-media">
+      <div class="media-frame reveal-img">
+        <img src="Assest/satellite_cleanroom.webp" alt="Spacecraft assembly floor" loading="lazy">
+      </div>
+      <div class="media-badge">
+        <i class="fa-solid fa-flag"></i>
+        <div><strong>2008</strong><span>Founded in a hangar</span></div>
+      </div>
+    </div>
+
+    <div class="split-text">
+      <span class="section-tag" data-aos="fade-up"><i class="fa-solid fa-chevron-right"></i> HOW WE STARTED</span>
+      <h2 data-aos="fade-up">From a rented hangar to <span class="accent">orbital infrastructure</span></h2>
+      <p data-aos="fade-up" data-aos-delay="150">
+        STACKLY began with four propulsion engineers, a rented hangar in Cape Canaveral,
+        and a conviction that launch costs were an engineering problem, not a law of
+        physics. The first prototype engine ran on a workbench built from spare
+        aircraft parts. Six years later, it carried our first payload to orbit.
+      </p>
+      <p data-aos="fade-up" data-aos-delay="250">
+        Today that same stubborn, first-principles approach runs through every
+        subsystem we build — because the fastest path to space is refusing to
+        accept "that's how it's always been done."
+      </p>
+      <a href="contact.html" class="btn btn-primary">Read the Full Story <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<!-- 3. MISSION & VISION -->
+<!-- ===================================================== -->
+<section class="section mission-vision" id="mission">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <span class="section-tag"><i class="fa-solid fa-chevron-right"></i> WHY WE EXIST</span>
+      <h2>Mission &amp; Vision</h2>
+    </div>
+
+    <div class="mv-grid">
+      <div class="mv-card" data-aos="fade-up">
+        <div class="mv-icon"><i class="fa-solid fa-bullseye"></i></div>
+        <span class="mv-label">MISSION</span>
+        <h3>Make access to space routine, reliable and radically more affordable.</h3>
+        <p>We build every subsystem in-house so cost, quality and iteration speed stay in our hands — not a subcontractor's.</p>
+      </div>
+      <div class="mv-card" data-aos="fade-up" data-aos-delay="150">
+        <div class="mv-icon"><i class="fa-solid fa-eye"></i></div>
+        <span class="mv-label">VISION</span>
+        <h3>A future where orbital infrastructure is as unremarkable as air travel.</h3>
+        <p>Satellites, stations and vehicles that anyone with a mission — not just superpowers — can put into space.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<!-- 4. CORE VALUES -->
+<!-- ===================================================== -->
+<section class="section values" id="values">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <span class="section-tag"><i class="fa-solid fa-chevron-right"></i> WHAT WE STAND FOR</span>
+      <h2>The values that fly with every mission</h2>
+    </div>
+
+    <div class="cap-grid">
+      <div class="cap-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="cap-img"><img src="Assest/starry_arch.webp" alt="Milky Way" loading="lazy"></div>
+        <div class="cap-icon"><i class="fa-solid fa-crosshairs"></i></div>
+        <h3>Precision</h3>
+        <p>Tolerances measured in microns, decisions measured in data — never gut feeling.</p>
+      </div>
+      <div class="cap-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="cap-img"><img src="Assest/mission_control.webp" alt="Mission control" loading="lazy"></div>
+        <div class="cap-icon"><i class="fa-solid fa-handshake"></i></div>
+        <h3>Integrity</h3>
+        <p>We report the failed test the same day we report the successful one.</p>
+      </div>
+      <div class="cap-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="cap-img"><img src="Assest/fighter_jet.webp" alt="Fighter jet in flight" loading="lazy"></div>
+        <div class="cap-icon"><i class="fa-solid fa-bolt"></i></div>
+        <h3>Velocity</h3>
+        <p>Iterate in weeks, not years — flight data beats simulation every time.</p>
+      </div>
+      <div class="cap-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="cap-img"><img src="Assest/rocket_night_launch.webp" alt="Rocket launch" loading="lazy"></div>
+        <div class="cap-icon"><i class="fa-solid fa-shield-heart"></i></div>
+        <h3>Resilience</h3>
+        <p>Every failure is a dataset. We've never repeated the same anomaly twice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<!-- 5. LEADERSHIP -->
+<!-- ===================================================== -->
+<section class="section leadership" id="leadership">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <span class="section-tag"><i class="fa-solid fa-chevron-right"></i> LEADERSHIP</span>
+      <h2>The crew steering the mission</h2>
+    </div>
+
+    <div class="team-grid">
+      <div class="team-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="team-avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+        <h3>Dr. Maya Okonkwo</h3>
+        <span class="team-role">Chief Executive Officer</span>
+        <p>Propulsion PhD turned founder; led three engine programs before starting STACKLY.</p>
+        <div class="team-social">
+          <a href="404.html"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="404.html"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div class="team-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="team-avatar"><i class="fa-solid fa-user-gear"></i></div>
+        <h3>Daniel Reyes</h3>
+        <span class="team-role">Chief Technology Officer</span>
+        <p>Ex-flight software lead; built the guidance stack that flies on every STACKLY vehicle.</p>
+        <div class="team-social">
+          <a href="404.html"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="404.html"><i class="fa-brands fa-github"></i></a>
+        </div>
+      </div>
+      <div class="team-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="team-avatar"><i class="fa-solid fa-user-shield"></i></div>
+        <h3>Priya Chandrasekar</h3>
+        <span class="team-role">VP, Mission Assurance</span>
+        <p>Runs the testing regime that hasn't let a preventable failure reach the pad.</p>
+        <div class="team-social">
+          <a href="404.html"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="team-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="team-avatar"><i class="fa-solid fa-user-tie"></i></div>
+        <h3>Marcus Lindqvist</h3>
+        <span class="team-role">Chief Financial Officer</span>
+        <p>Keeps a rocket company's burn rate honest without slowing the flight cadence.</p>
+        <div class="team-social">
+          <a href="404.html"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<!-- 6. GLOBAL FACILITIES -->
+<!-- ===================================================== -->
+<section class="section facilities" id="facilities">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <span class="section-tag"><i class="fa-solid fa-chevron-right"></i> WHERE WE BUILD</span>
+      <h2>Six sites. One flight cadence.</h2>
+    </div>
+
+    <div class="facility-grid">
+      <div class="fleet-card reveal-img">
+        <img src="Assest/space_facility_building.webp" alt="Launch control center" loading="lazy">
+        <div class="fleet-info">
+          <span class="fleet-tag">LAUNCH</span>
+          <h3>Cape Canaveral</h3>
+          <p>Primary launch complex &amp; mission control</p>
+        </div>
+      </div>
+      <div class="fleet-card reveal-img">
+        <img src="Assest/mars_rover_cleanroom.webp" alt="Spacecraft clean room" loading="lazy">
+        <div class="fleet-info">
+          <span class="fleet-tag">ASSEMBLY</span>
+          <h3>Hawthorne, CA</h3>
+          <p>Satellite integration &amp; clean-room assembly</p>
+        </div>
+      </div>
+      <div class="fleet-card reveal-img">
+        <img src="Assest/mission_controller.webp" alt="Mission control" loading="lazy">
+        <div class="fleet-info">
+          <span class="fleet-tag">OPERATIONS</span>
+          <h3>Houston, TX</h3>
+          <p>24/7 mission operations &amp; flight control</p>
+        </div>
+      </div>
+      <div class="fleet-card reveal-img">
+        <img src="Assest/satellite_earth.webp" alt="Satellite lab" loading="lazy">
+        <div class="fleet-info">
+          <span class="fleet-tag">R&amp;D</span>
+          <h3>Toulouse, FR</h3>
+          <p>Avionics &amp; satellite payload research</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<!-- 7. MILESTONES -->
+<!-- ===================================================== -->
+<section class="section process" id="milestones">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <span class="section-tag"><i class="fa-solid fa-chevron-right"></i> THE JOURNEY SO FAR</span>
+      <h2>Milestones on the way to orbit</h2>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item" data-aos="fade-up">
+        <div class="tl-photo"><img src="Assest/satellite_cleanroom.webp" alt="Founding" loading="lazy"></div>
+        <div class="tl-icon"><i class="fa-solid fa-flag"></i></div>
+        <h4>2008 — Founded</h4>
+        <p>Four engineers, one hangar, a single static-fire test stand.</p>
+      </div>
+      <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
+        <div class="tl-photo"><img src="Assest/rocket_night_launch.webp" alt="First launch" loading="lazy"></div>
+        <div class="tl-icon"><i class="fa-solid fa-rocket"></i></div>
+        <h4>2014 — First Launch</h4>
+        <p>Our first vehicle reached orbit on the third attempt.</p>
+      </div>
+      <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
+        <div class="tl-photo"><img src="Assest/satellite_earth.webp" alt="Satellite division" loading="lazy"></div>
+        <div class="tl-icon"><i class="fa-solid fa-satellite"></i></div>
+        <h4>2019 — Satellite Division</h4>
+        <p>Launched LUMEN NET, our first broadband constellation.</p>
+      </div>
+      <div class="timeline-item" data-aos="fade-up" data-aos-delay="300">
+        <div class="tl-photo"><img src="Assest/astronaut_spacewalk.webp" alt="Crewed program milestone" loading="lazy"></div>
+        <div class="tl-icon"><i class="fa-solid fa-user-astronaut"></i></div>
+        <h4>2026 — Crewed Program</h4>
+        <p>Human spaceflight certification enters final review.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER (same as index.html) ===== -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+<a href="about.html" class="logo">
+  <img src="Assest/stackly-logo-orange.webp" alt="Stackly logo"></a>
+      <p>Engineering the vehicles, satellites and systems that carry humanity into space.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <a href="about.html">About</a>
+      <a href="404.html">Careers</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h5>Programs</h5>
+      <a href="capabilities.html">Launch Vehicles</a>
+      <a href="contact.html">Satellites</a>
+      <a href="tech.html">Avionics</a>
+    </div>
+    <div class="footer-col">
+      <h5>Newsletter</h5>
+      <p>Get mission updates in your inbox.</p>
+      <div class="footer-form">
+        <input type="email" placeholder="Email address">
+        <a href="404.html" aria-label="Subscribe"><i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 STACKLY Aerospace. All rights reserved.</p>
+    <button id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

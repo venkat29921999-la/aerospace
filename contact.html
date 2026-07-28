@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — STACKLY AEROSPACE</title>
+<meta name="description" content="Reach STACKLY Aerospace mission control — contact channels, regional offices, response times and answers to common questions.">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="traj-marker" id="trajMarker"><i class="fa-solid fa-satellite"></i></div>
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<div class="preloader" id="preloader">
+  <div class="preloader-inner">
+    <div class="preload-ring"></div>
+    <span class="preload-text">STACKLY</span>
+  </div>
+</div>
+
+<!-- ===== HEADER (same as index.html) ===== -->
+<header class="site-header" id="siteHeader">
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+  <img src="Assest/stackly-logo-orange.webp" alt="Stackly logo"></a>
+
+    <ul class="nav-links nav-center">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="capabilities.html">Capabilities</a></li>
+      <li><a href="tech.html">Technology</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+
+    <div class="nav-cta">
+      <a href="login.html" class="btn btn-login"><i class="fa-solid fa-user-astronaut"></i> Login</a>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="capabilities.html">Capabilities</a></li>
+      <li><a href="tech.html">Technology</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <a href="login.html" class="btn btn-login full"><i class="fa-solid fa-user-astronaut"></i> Login</a>
+  </div>
+</header>
+
+<svg class="trajectory-svg" id="trajectorySvg" viewBox="0 0 100 4000" preserveAspectRatio="none">
+  <path d="M 50 0 L 50 4000" stroke="url(#trajGrad)" stroke-width="0.4" fill="none" stroke-dasharray="1 3"/>
+  <defs>
+    <linearGradient id="trajGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF5A1F"/>
+      <stop offset="100%" stop-color="#FF5A1F" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- ===================================================== -->
+<!-- 1. HERO -->
+<!-- ===================================================== -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <img src="Assest/rocket_night_launch.webp" alt="Mission control center" class="hero-img">
+    <div class="hero-overlay"></div>
+    <div class="starfield" id="starfield"></div>
+  </div>
+
+  <div class="hero-float" id="heroFloat">
+    <div class="float-chip chip-1" data-depth="30">
+      <img src="Assest/mission_controller.webp" alt="Flight console">
+    </div>
+    <div class="float-chip chip-2" data-depth="55">
+      <img src="Assest/satellite_orbit.webp" alt="Satellite uplink">
+    </div>
+    <div class="float-chip chip-3" data-depth="20">
+      <img src="Assest/mission_control.webp" alt="Mission control room">
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <span class="eyebrow" data-aos="fade-down"><span class="status-pulse"></span> CHANNEL OPEN — MISSION CONTROL LISTENING</span>
+    <h1 class="hero-title">
+      <span class="reveal-line" data-split>OPEN A</span>
+      <span class="reveal-line accent" data-split>CHANNEL</span>
+    </h1>
+    <p class="hero-sub" data-aos="fade-up" data-aos-delay="300">
+      Whether you're planning a launch manifest, integrating a payload, or just
+      curious about the hardware — mission control is standing by, 24 hours a day.
+    </p>
+    <div class="hero-actions" data-aos="fade-up" data-aos-delay="450">
+      <a href="404.html" class="btn btn-primary" onclick="document.getElementById('uplink').scrollIntoView({behavior:'smooth'})">Send a Transmission <i class="fa-solid fa-arrow-down"></i></a>
+      <a href="404.html" class="btn btn-outline"><i class="fa-solid fa-calendar-check"></i> Schedule a Call</a>
+    </div>
+  </div>
+
+  <div class="hero-hud">
+    <div class="hud-stat"><span class="hud-num" data-count="1">0</span><span class="hud-label">Hour Avg Response</span></div>
+    <div class="hud-stat"><span class="hud-num" data-count="24">0</span><span class="hud-label">/7 Ops Coverage</span></div>
+    <div class="hud-stat"><span class="hud-num" data-count="6">0</span><span class="hud-label">Global Offices</span></div>
+  </div>
+
+  <div class="scroll-cue"><span>SCROLL</span><i class="fa-solid fa-chevron-down"></i></div>
+</section>
+
+<div class="ticker-strip">
+  <div class="ticker-track">
+    <span>UPLINK STATUS: STRONG <i class="fa-solid fa-tower-broadcast"></i></span>
+    <span>AVG RESPONSE UNDER 1 HOUR <i class="fa-solid fa-stopwatch"></i></span>
+    <span>24/7 MISSION OPERATIONS <i class="fa-solid fa-headset"></i></span>
+    <span>6 GLOBAL OFFICES <i class="fa-solid fa-earth-americas"></i></span>
+    <span>UPLINK STATUS: STRONG <i class="fa-solid fa-tower-broadcast"></i></span>
+    <span>AVG RESPONSE UNDER 1 HOUR <i class="fa-solid fa-stopwatch"></i></span>
+    <span>24/7 MISSION OPERATIONS <i class="fa-solid fa-headset"></i></span>
+    <span>6 GLOBAL OFFICES <i class="fa-solid fa-earth-americas"></i></span>
+  </div>
+</div>
+
+<!-- ===================================================== -->
+<!-- 2. CONTACT CHANNELS -->
+<!-- ===================================================== -->
+<section class="section capabilities" id="channels">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <span class="section-tag"><i class="fa-solid fa-chevron-right"></i> CONTACT CHANNELS</span>
+      <h2>Four ways to reach mission control</h2>
+      <p>Pick the channel that fits your timeline — every one routes to a real engineer, not a queue.</p>
+    </div>
+
+    <div class="method-grid">
+      <div class="method-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="cap-img"><img src="Assest/mission_control.webp" alt="Email correspondence" loading="lazy"></div>
+        <div class="method-icon"><i class="fa-solid fa-envelope"></i></div>
+        <h3>Email Mission Ops</h3>
+        <p>For proposals, RFIs and detailed mission requirements.</p>
+        <span class="method-link">missions@stackly-aero.com <i class="fa-solid fa-arrow-right"></i></span>
+      </div>
+      <div class="method-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="cap-img"><img src="Assest/mission_controller.webp" alt="Direct phone line" loading="lazy"></div>
+        <div class="method-icon"><i class="fa-solid fa-phone"></i></div>
+        <h3>Call the Console</h3>
+        <p>Direct line to program management, weekdays 08:00–20:00 ET.</p>
+        <span class="method-link">+1 (321) 555-0142 <i class="fa-solid fa-arrow-right"></i></span>
+      </div>
+      <div class="method-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="cap-img"><img src="Assest/satellite_orbit.webp" alt="Live chat support" loading="lazy"></div>
+        <div class="method-icon"><i class="fa-solid fa-comments"></i></div>
+        <h3>Live Uplink Chat</h3>
+        <p>Real-time chat with a mission integration specialist.</p>
+        <span class="method-link">Start a session <i class="fa-solid fa-arrow-right"></i></span>
+      </div>
+      <div class="method-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="cap-img"><img src="Assest/space_facility_building.webp" alt="Visit headquarters" loading="lazy"></div>
+        <div class="method-icon"><i class="fa-solid fa-location-dot"></i></div>
+        <h3>Visit Launch Complex 9</h3>
+        <p>Tour our Cape Canaveral facility by appointment.</p>
+        <span class="method-link">Cape Canaveral, FL <i class="fa-solid fa-arrow-right"></i></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<!-- 3. TRANSMIT MESSAGE + LIVE UPLINK VISUALIZER (signature element) -->
+<!-- ===================================================== -->
+<section class="section contact" id="uplink">
+  <div class="container split">
+    <div class="split-text">
+      <span class="section-tag" data-aos="fade-up"><i class="fa-solid fa-chevron-right"></i> TRANSMIT A MESSAGE</span>
+      <h2 data-aos="fade-up">Let's plan your <span class="accent">next mission</span></h2>
+      <p data-aos="fade-up" data-aos-delay="150">Fill in the details below and it lands directly on a flight engineer's console — we typically respond within one orbit (about an hour).</p>
+
+      <div class="uplink-panel" data-aos="fade-up" data-aos-delay="200">
+        <div class="uplink-head">
+          <h4><i class="fa-solid fa-satellite-dish"></i> Live Uplink Signal</h4>
+          <span class="uplink-status"><span class="status-pulse"></span> ONLINE</span>
+        </div>
+        <div class="signal-bars">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </div>
+        <div class="uplink-foot">
+          <span>Queue depth: <strong>2 messages</strong></span>
+          <span>Next slot: <strong>&lt; 12 min</strong></span>
+        </div>
+      </div>
+
+      <div class="contact-info" data-aos="fade-up" data-aos-delay="250">
+        <div class="info-row"><i class="fa-solid fa-envelope"></i> missions@stackly-aero.com</div>
+        <div class="info-row"><i class="fa-solid fa-phone"></i> +1 (321) 555-0142</div>
+        <div class="info-row"><i class="fa-solid fa-location-dot"></i> Cape Canaveral, FL — Launch Complex 9</div>
+      </div>
+      <div class="social-icons" data-aos="fade-up" data-aos-delay="350">
+        <a href="404.html"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="404.html"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="404.html"><i class="fa-brands fa-instagram"></i></a>
+        <a href="404.html"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <form class="contact-form" data-aos="fade-up" data-aos-delay="200">
+      <div class="form-row">
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email Address" required>
+      </div>
+      <input type="text" placeholder="Organization">
+      <textarea rows="4" placeholder="Tell us about your mission..."></textarea>
+      <a href="404.html" type="submit" class="btn btn-primary full">Transmit Message <i class="fa-solid fa-paper-plane"></i></a>
+    </form>
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<!-- 4. GLOBAL OFFICES -->
+<!-- ===================================================== -->
+<section class="section facilities" id="offices">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <span class="section-tag"><i class="fa-solid fa-chevron-right"></i> REGIONAL OFFICES</span>
+      <h2>Six sites, one flight cadence</h2>
+      <p>Pick a region to see the nearest team and how to reach them directly.</p>
+    </div>
+
+    <div class="tabs-wrap" data-aos="fade-up">
+      <div class="tabs-nav">
+        <button class="tab-btn active" data-tab="0"><i class="fa-solid fa-earth-americas"></i> Americas</button>
+        <button class="tab-btn" data-tab="1"><i class="fa-solid fa-earth-europe"></i> Europe</button>
+        <button class="tab-btn" data-tab="2"><i class="fa-solid fa-earth-asia"></i> Asia-Pacific</button>
+      </div>
+
+      <div class="tabs-panels">
+        <div class="tab-panel active office-panel" data-panel="0">
+          <div class="office-grid">
+            <div class="office-card">
+              <div class="office-pin"><i class="fa-solid fa-location-dot"></i></div>
+              <img src="Assest/space_facility_building.webp" alt="Cape Canaveral launch control" loading="lazy">
+              <div class="office-info">
+                <span class="office-tag">HEADQUARTERS</span>
+                <h3>Cape Canaveral, FL</h3>
+                <p><i class="fa-solid fa-phone"></i> +1 (321) 555-0142</p>
+                <p><i class="fa-solid fa-envelope"></i> hq@stackly-aero.com</p>
+              </div>
+            </div>
+            <div class="office-card">
+              <div class="office-pin"><i class="fa-solid fa-location-dot"></i></div>
+              <img src="Assest/mars_rover_cleanroom.webp" alt="Hawthorne clean room" loading="lazy">
+              <div class="office-info">
+                <span class="office-tag">ASSEMBLY</span>
+                <h3>Hawthorne, CA</h3>
+                <p><i class="fa-solid fa-phone"></i> +1 (310) 555-0198</p>
+                <p><i class="fa-solid fa-envelope"></i> hawthorne@stackly-aero.com</p>
+              </div>
+            </div>
+            <div class="office-card">
+              <div class="office-pin"><i class="fa-solid fa-location-dot"></i></div>
+              <img src="Assest/mission_controller.webp" alt="Houston mission operations" loading="lazy">
+              <div class="office-info">
+                <span class="office-tag">OPERATIONS</span>
+                <h3>Houston, TX</h3>
+                <p><i class="fa-solid fa-phone"></i> +1 (713) 555-0117</p>
+                <p><i class="fa-solid fa-envelope"></i> houston@stackly-aero.com</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel office-panel" data-panel="1">
+          <div class="office-grid">
+            <div class="office-card">
+              <div class="office-pin"><i class="fa-solid fa-location-dot"></i></div>
+              <img src="Assest/satellite_earth.webp" alt="Toulouse R&D lab" loading="lazy">
+              <div class="office-info">
+                <span class="office-tag">R&amp;D</span>
+                <h3>Toulouse, FR</h3>
+                <p><i class="fa-solid fa-phone"></i> +33 5 5501 0142</p>
+                <p><i class="fa-solid fa-envelope"></i> toulouse@stackly-aero.com</p>
+              </div>
+            </div>
+            <div class="office-card">
+              <div class="office-pin"><i class="fa-solid fa-location-dot"></i></div>
+              <img src="Assest/starry_arch.webp" alt="Nordic ground station" loading="lazy">
+              <div class="office-info">
+                <span class="office-tag">GROUND STATION</span>
+                <h3>Kiruna, SE</h3>
+                <p><i class="fa-solid fa-phone"></i> +46 8 555 0142</p>
+                <p><i class="fa-solid fa-envelope"></i> kiruna@stackly-aero.com</p>
+              </div>
+            </div>
+            <div class="office-card">
+              <div class="office-pin"><i class="fa-solid fa-location-dot"></i></div>
+              <img src="Assest/satellite_cleanroom.webp" alt="Munich avionics office" loading="lazy">
+              <div class="office-info">
+                <span class="office-tag">AVIONICS</span>
+                <h3>Munich, DE</h3>
+                <p><i class="fa-solid fa-phone"></i> +49 89 555 0142</p>
+                <p><i class="fa-solid fa-envelope"></i> munich@stackly-aero.com</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel office-panel" data-panel="2">
+          <div class="office-grid">
+            <div class="office-card">
+              <div class="office-pin"><i class="fa-solid fa-location-dot"></i></div>
+              <img src="Assest/satellite_orbit.webp" alt="Singapore satellite office" loading="lazy">
+              <div class="office-info">
+                <span class="office-tag">CONSTELLATION OPS</span>
+                <h3>Singapore</h3>
+                <p><i class="fa-solid fa-phone"></i> +65 6555 0142</p>
+                <p><i class="fa-solid fa-envelope"></i> singapore@stackly-aero.com</p>
+              </div>
+            </div>
+            <div class="office-card">
+              <div class="office-pin"><i class="fa-solid fa-location-dot"></i></div>
+              <img src="Assest/fighter_jet.webp" alt="Tokyo defense liaison office" loading="lazy">
+              <div class="office-info">
+                <span class="office-tag">DEFENSE LIAISON</span>
+                <h3>Tokyo, JP</h3>
+                <p><i class="fa-solid fa-phone"></i> +81 3 5555 0142</p>
+                <p><i class="fa-solid fa-envelope"></i> tokyo@stackly-aero.com</p>
+              </div>
+            </div>
+            <div class="office-card">
+              <div class="office-pin"><i class="fa-solid fa-location-dot"></i></div>
+              <img src="Assest/earth_night_from_space.webp" alt="Perth ground station" loading="lazy">
+              <div class="office-info">
+                <span class="office-tag">GROUND STATION</span>
+                <h3>Perth, AU</h3>
+                <p><i class="fa-solid fa-phone"></i> +61 8 5555 0142</p>
+                <p><i class="fa-solid fa-envelope"></i> perth@stackly-aero.com</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<!-- 5. RESPONSE TIME / SLA STATS -->
+<!-- ===================================================== -->
+<section class="section stats" id="response">
+  <div class="stats-bg">
+    <img src="Assest/milky_way.webp" alt="Night sky" loading="lazy">
+  </div>
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <span class="section-tag"><i class="fa-solid fa-chevron-right"></i> WHAT TO EXPECT</span>
+      <h2>Response times, measured honestly</h2>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-box" data-aos="fade-up">
+        <i class="fa-solid fa-stopwatch"></i>
+        <span class="hud-num" data-count="1">0</span>
+        <p>Hour Avg First Response</p>
+      </div>
+      <div class="stat-box" data-aos="fade-up" data-aos-delay="100">
+        <i class="fa-solid fa-headset"></i>
+        <span class="hud-num" data-count="24">0</span>
+        <p>/7 Live Ops Coverage</p>
+      </div>
+      <div class="stat-box" data-aos="fade-up" data-aos-delay="200">
+        <i class="fa-solid fa-user-astronaut"></i>
+        <span class="hud-num" data-count="40">0</span>
+        <p>Mission Integration Leads</p>
+      </div>
+      <div class="stat-box" data-aos="fade-up" data-aos-delay="300">
+        <i class="fa-solid fa-face-smile"></i>
+        <span class="hud-num" data-count="98">0</span>
+        <p>% Partner Satisfaction</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<!-- 6. FAQ ACCORDION -->
+<!-- ===================================================== -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-head centered" data-aos="fade-up">
+      <span class="section-tag"><i class="fa-solid fa-chevron-right"></i> COMMON QUESTIONS</span>
+      <h2>Before you transmit, you might find this here</h2>
+    </div>
+
+    <div class="faq-list" data-aos="fade-up">
+      <div class="faq-item active">
+        <div class="faq-question">
+          <h4>How fast will I hear back after submitting a message?</h4>
+          <div class="faq-toggle"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="faq-answer"><p>Most messages get a first reply within one hour during business hours across our regional offices, and within four hours outside them — mission operations monitors the queue around the clock.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>Can I schedule a call with a propulsion or avionics engineer directly?</h4>
+          <div class="faq-toggle"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="faq-answer"><p>Yes — mention the discipline you need in your message and we'll route you straight to the relevant engineering lead rather than a general account manager.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>Do you take on payload integration for third-party satellites?</h4>
+          <div class="faq-toggle"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="faq-answer"><p>We regularly integrate external payloads on NOVA I and LUMEN NET. Share your mass, power and interface requirements and our team will confirm fit within a few business days.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>I'm a student or researcher — who do I contact?</h4>
+          <div class="faq-toggle"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="faq-answer"><p>Send academic and research inquiries to our Toulouse R&amp;D office — they handle university partnerships, internships and instrument-hosting requests.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>How do I report a security or vulnerability concern?</h4>
+          <div class="faq-toggle"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="faq-answer"><p>Flag it through the Press &amp; Security quick link below — those messages bypass the general queue and go directly to our mission assurance team.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<!-- 7. OTHER WAYS TO REACH US -->
+<!-- ===================================================== -->
+<section class="section section-tight-top" id="quicklinks">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <span class="section-tag"><i class="fa-solid fa-chevron-right"></i> OTHER DESKS</span>
+      <h2>Looking for a specific department?</h2>
+    </div>
+
+    <div class="quicklink-grid" data-aos="fade-up">
+      <div class="quicklink-card">
+        <div class="quicklink-icon"><i class="fa-solid fa-newspaper"></i></div>
+        <div><h5>Press &amp; Security</h5><span>press@stackly-aero.com</span></div>
+        <i class="fa-solid fa-arrow-right"></i>
+      </div>
+      <div class="quicklink-card">
+        <div class="quicklink-icon"><i class="fa-solid fa-user-tie"></i></div>
+        <div><h5>Careers</h5><span>careers@stackly-aero.com</span></div>
+        <i class="fa-solid fa-arrow-right"></i>
+      </div>
+      <div class="quicklink-card">
+        <div class="quicklink-icon"><i class="fa-solid fa-handshake"></i></div>
+        <div><h5>Partnerships</h5><span>partners@stackly-aero.com</span></div>
+        <i class="fa-solid fa-arrow-right"></i>
+      </div>
+      <div class="quicklink-card">
+        <div class="quicklink-icon"><i class="fa-solid fa-chart-line"></i></div>
+        <div><h5>Investor Relations</h5><span>investors@stackly-aero.com</span></div>
+        <i class="fa-solid fa-arrow-right"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== -->
+<!-- 8. CTA -->
+<!-- ===================================================== -->
+<section class="section cta-band" id="contact-cta">
+  <div class="container cta-inner" data-aos="zoom-in">
+    <span class="section-tag"><i class="fa-solid fa-chevron-right"></i> READY WHEN YOU ARE</span>
+    <h2>Every mission starts with <span class="accent">one transmission</span></h2>
+    <p>No call center, no ticket number — your message reaches an engineer who can actually answer it.</p>
+    <div class="hero-actions">
+      <a href="404.html" class="btn btn-primary">Send a Transmission <i class="fa-solid fa-paper-plane"></i></a>
+      <a href="capabilities.html" class="btn btn-outline"><i class="fa-solid fa-layer-group"></i> View Capabilities</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER (same as index.html) ===== -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="contact.html" class="logo">
+  <img src="Assest/stackly-logo-orange.webp" alt="Stackly logo"></a>
+      <p>Engineering the vehicles, satellites and systems that carry humanity into space.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <a href="about.html">About</a>
+      <a href="404.html">Careers</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h5>Programs</h5>
+      <a href="capabilities.html">Launch Vehicles</a>
+      <a href="contact.html">Satellites</a>
+      <a href="tech.html">Avionics</a>
+    </div>
+    <div class="footer-col">
+      <h5>Newsletter</h5>
+      <p>Get mission updates in your inbox.</p>
+      <div class="footer-form">
+        <input type="email" placeholder="Email address">
+        <a href="404.html" aria-label="Subscribe"><i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 STACKLY Aerospace. All rights reserved.</p>
+    <button id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
